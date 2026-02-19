@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loud Smoke Official</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            emailjs.init("g0rN57iiMkcVPLrE-");
+        })();
+    </script>
+    <style>
+        body { background-color: #050505; color: #ffffff; font-family: 'Inter', sans-serif; }
+        .nav-link { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #888; cursor: pointer; }
+        .product-card { background: #111; border: 1px solid #1a1a1a; transition: all 0.3s ease; cursor: pointer; }
+        .btn-white { background: #fff; color: #000; font-weight: 800; text-transform: uppercase; border-radius: 9999px; transition: opacity 0.2s; }
+        .btn-white:disabled { opacity: 0.5; cursor: not-allowed; }
+        select, input { background: #111 !important; border: 1px solid #333 !important; color: white !important; }
+        .glass-overlay { background: rgba(0,0,0,0.95); backdrop-filter: blur(12px); }
+    </style>
+</head>
+<body>
+
+    <nav class="border-b border-zinc-900 bg-black sticky top-0 z-[60] h-20 flex items-center justify-between px-6">
+        <div class="flex items-center gap-12">
+            <h1 class="text-xl font-black italic tracking-tighter uppercase cursor-pointer" onclick="showSection('browse-vapes')">Loud Smoke Official</h1>
+            <div class="hidden md:flex gap-8">
+                <span onclick="showSection('browse-vapes')" class="nav-link">Vapes</span>
+                <span onclick="showSection('browse-edibles')" class="nav-link">Edibles</span>
+            </div>
+        </div>
+        <button onclick="toggleCart()" class="relative p-2">
+            <i class="fa-solid fa-bag-shopping text-xl"></i>
+            <span id="cart-count" class="absolute top-0 right-0 bg-white text-black text-[10px] rounded-full h-4 w-4 flex items-center justify-center font-bold">0</span>
+        </button>
+    </nav>
+
+    <section id="browse-vapes" class="max-w-7xl mx-auto px-6 py-12 page-section">
+        <h2 class="text-4xl font-black uppercase mb-8 italic">Vaporizers</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div onclick="goToProduct('vape-1g')" class="product-card p-6 rounded-3xl">
+                <div class="bg-zinc-900 aspect-video rounded-2xl mb-6 flex items-center justify-center text-6xl text-zinc-800 italic">1G</div>
+                <h3 class="text-2xl font-bold uppercase italic">1G Disposable Vape</h3>
+                <p class="text-white font-bold mt-4">$180.00</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="browse-edibles" class="max-w-7xl mx-auto px-6 py-12 page-section hidden">
+        <h2 class="text-4xl font-black uppercase mb-8 italic">Edibles</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div onclick="goToProduct('edible-brownie')" class="product-card p-4 rounded-2xl">
+                <div class="bg-zinc-900 aspect-square rounded-xl mb-4 flex items-center justify-center text-4xl text-zinc-800">
+                    <i class="fa-solid fa-cookie-bite"></i>
+                </div>
+                <h3 class="font-bold uppercase italic text-sm">Brownie Edibles</h3>
+                <p class="text-white font-bold mt-2 text-sm">$50.00</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="product-detail-page" class="max-w-7xl mx-auto px-6 py-12 page-section hidden">
+        <button onclick="goBack()" class="mb-8 text-zinc-500 uppercase text-xs font-bold tracking-widest"><i class="fa-solid fa-arrow-left mr-2"></i> Back</button>
+        <div class="grid md:grid-cols-2 gap-12">
+            <div id="detail-image" class="bg-zinc-900 aspect-square rounded-3xl flex items-center justify-center text-zinc-800 text-9xl"></div>
+            <div>
+                <h2 id="detail-title" class="text-5xl font-black uppercase italic mb-2 tracking-tighter"></h2>
+                <p id="detail-price" class="text-2xl text-zinc-400 mb-8"></p>
+                <div id="detail-info" class="mb-8 text-sm text-zinc-400"></div>
+                <select id="detail-select" class="w-full p-4 rounded-xl mb-6 font-bold"></select>
+                <button onclick="handleAddToCart()" class="btn-white w-full py-5 text-sm tracking-widest">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="checkout-page" class="fixed inset-0 z-[200] bg-black hidden overflow-y-auto">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 min-h-screen">
+            <div class="p-8 md:p-16 border-r border-zinc-900">
+                <h1 class="text-xl font-black uppercase italic mb-12">Loud Smoke Official</h1>
+                <div class="space-y-4">
+                    <input type="text" id="cust-name" placeholder="Full Name" class="w-full p-4 rounded-xl">
+                    <input type="text" id="cust-address" placeholder="Shipping Address" class="w-full p-4 rounded-xl">
+                    <input type="text" id="cust-contact" placeholder="Email or Phone Number" class="w-full p-4 rounded-xl">
+                </div>
+                <h2 class="text-lg mt-12 mb-6 font-bold uppercase italic">Payment</h2>
+                <div class="border border-white p-6 rounded-2xl bg-zinc-950">
+                    <p class="text-sm font-bold leading-relaxed italic text-white">
+                        <b>Thank you for shopping with loud smoke official our only payment methods we accept currently are an e-transfers once your order is complete completed you’ll receive the email or text message with the instructions for the e-transfers thank you for shopping with us and we really appreciate your time.</b>
+                    </p>
+                </div>
+                <button id="complete-order-btn" onclick="processOrder()" class="btn-white w-full py-5 rounded-xl mt-10 text-lg">Complete Order</button>
+                <button onclick="document.getElementById('checkout-page').classList.add('hidden')" class="w-full text-zinc-500 text-xs mt-4 uppercase">Return to Cart</button>
+            </div>
+            <div class="bg-zinc-950 p-8 md:p-16">
+                <h2 class="text-lg mb-8 uppercase font-black italic">Order Summary</h2>
+                <div id="checkout-summary" class="space-y-6"></div>
+                <div class="border-t border-zinc-800 mt-8 pt-8 text-2xl font-black flex justify-between uppercase italic">
+                    <span>Total</span><span id="sum-total"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="flavor-popup" class="fixed inset-0 z-[100] glass-overlay hidden items-center justify-center p-6">
+        <div class="bg-zinc-900 border border-zinc-800 max-w-lg w-full rounded-3xl p-8 shadow-2xl">
+            <h2 class="text-2xl font-black uppercase italic mb-6">Select 5 Strains</h2>
+            <div id="flavor-list" class="space-y-2 mb-8 max-h-[50vh] overflow-y-auto"></div>
+            <button onclick="confirmAndAddToCart()" class="btn-white w-full py-4">Confirm</button>
+        </div>
+    </div>
+
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-full max-w-md bg-black border-l border-zinc-900 translate-x-full transition-transform z-[110] flex flex-col">
+        <div class="p-6 border-b border-zinc-900 flex justify-between items-center"><h2 class="font-black italic uppercase">Cart</h2><button onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button></div>
+        <div id="cart-items" class="flex-grow p-6 overflow-y-auto space-y-4"></div>
+        <div class="p-8 bg-zinc-950 border-t border-zinc-900">
+            <div class="flex justify-between mb-6 font-bold uppercase"><span>Subtotal</span><span id="cart-total"></span></div>
+            <button onclick="showCheckout()" id="checkout-btn" class="btn-white w-full py-5" disabled>Check Out</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        let currentMode = '';
+        const strains = ["Animal Cookies (H)", "Death Star (I)", "GMO (I)", "Gorilla Glue #4 (S)", "Jack Herer (H)", "Northern Light (I)", "Raw (S)", "Trainwreck (H)", "Wedding Crasher (S)", "Zombie OG (I)"];
+
+        function showSection(id) {
+            document.querySelectorAll('.page-section').forEach(p => p.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function goBack() { showSection(currentMode === 'vape-1g' ? 'browse-vapes' : 'browse-edibles'); }
+
+        function goToProduct(type) {
+            currentMode = type;
+            const title = document.getElementById('detail-title');
+            const price = document.getElementById('detail-price');
+            const info = document.getElementById('detail-info');
+            const select = document.getElementById('detail-select');
+            const img = document.getElementById('detail-image');
+
+            if(type === 'vape-1g') {
+                title.innerText = "1G Disposable Vape"; price.innerText = "$180.00";
+                img.innerHTML = '<i class="fa-solid fa-bolt-lightning text-zinc-800"></i>';
+                select.innerHTML = '<option value="180">5 Pens - $180</option>';
+                info.innerText = "Premium 1G disposables. Select 5 flavors on the next step.";
+            } else {
+                title.innerText = "Brownie Edibles"; price.innerText = "$50.00";
+                img.innerHTML = '<i class="fa-solid fa-cookie-bite text-zinc-800"></i>';
+                select.innerHTML = '<option value="50">1000 MG Brownie - $50</option>';
+                info.innerText = "Potent 1000mg chocolate brownie.";
+            }
+            showSection('product-detail-page');
+        }
+
+        function handleAddToCart() {
+            if(currentMode === 'vape-1g') {
+                const list = document.getElementById('flavor-list');
+                list.innerHTML = '';
+                strains.forEach(s => {
+                    list.innerHTML += `<div class="flex justify-between items-center bg-black p-3 rounded-xl border border-zinc-800"><span class="text-xs font-bold uppercase">${s}</span><input type="number" value="0" min="0" class="flavor-qty w-14 bg-zinc-900 text-center rounded py-1"></div>`;
+                });
+                document.getElementById('flavor-popup').classList.replace('hidden', 'flex');
+            } else {
+                cart.push({ name: "1000mg Brownie", flavors: "N/A", price: 50 });
+                updateCartUI(); toggleCart();
+            }
+        }
+
+        function confirmAndAddToCart() {
+            const inputs = document.querySelectorAll('.flavor-qty');
+            let sel = []; let total = 0;
+            inputs.forEach((input, i) => {
+                let v = parseInt(input.value) || 0;
+                if(v > 0) { sel.push(`${v}x ${strains[i]}`); total += v; }
+            });
+            if(total !== 5) return alert("Please select exactly 5 pens.");
+            cart.push({ name: "1G Vape (5 Pack)", flavors: sel.join(', '), price: 180 });
+            document.getElementById('flavor-popup').classList.replace('flex', 'hidden');
+            updateCartUI(); toggleCart();
+        }
+
+        function updateCartUI() {
+            const items = document.getElementById('cart-items');
+            let sum = 0; items.innerHTML = '';
+            cart.forEach((item, i) => {
+                sum += item.price;
+                items.innerHTML += `<div class="bg-zinc-900 p-4 rounded-xl border border-zinc-800"><div class="flex justify-between text-xs font-black uppercase"><span>${item.name}</span><button onclick="cart.splice(${i},1);updateCartUI()"><i class="fa-solid fa-trash"></i></button></div><p class="text-[9px] text-zinc-500 mt-1">${item.flavors}</p><p class="mt-2 font-bold">$${item.price}</p></div>`;
+            });
+            document.getElementById('cart-total').innerText = `$${sum}`;
+            document.getElementById('cart-count').innerText = cart.length;
+            document.getElementById('checkout-btn').disabled = cart.length === 0;
+        }
+
+        function toggleCart() { document.getElementById('cart-sidebar').classList.toggle('translate-x-full'); }
+        
+        function showCheckout() {
+            const summary = document.getElementById('checkout-summary');
+            let sum = 0; summary.innerHTML = '';
+            cart.forEach(item => {
+                sum += item.price;
+                summary.innerHTML += `<div class="flex justify-between text-sm uppercase font-bold"><span>${item.name}</span><span>$${item.price}</span></div>`;
+            });
+            document.getElementById('sum-total').innerText = `$${sum}`;
+            document.getElementById('checkout-page').classList.remove('hidden');
+        }
+
+        function generateOrderNumber(contact) {
+            const prefix = contact.substring(0, 3).toUpperCase().replace(/[^A-Z0-9]/g, 'X');
+            const random = Math.floor(1000 + Math.random() * 9000);
+            return `LS-${prefix}-${random}`;
+        }
+
+        function processOrder() {
+            const name = document.getElementById('cust-name').value;
+            const address = document.getElementById('cust-address').value;
+            const contact = document.getElementById('cust-contact').value;
+            const btn = document.getElementById('complete-order-btn');
+            
+            if(!name || !address || !contact) return alert("Please fill in all contact fields.");
+
+            const orderID = generateOrderNumber(contact);
+            const total = document.getElementById('sum-total').innerText;
+            const details = cart.map(i => `${i.name} (Flavors: ${i.flavors})`).join('\n');
+
+            btn.innerText = "Submitting Order...";
+            btn.disabled = true;
+
+            const templateParams = {
+                order_id: orderID,
+                customer_name: name,
+                customer_email: contact,
+                address: address,
+                order_details: details,
+                total_price: total
+            };
+
+            // Using your IDs
+            emailjs.send('service_v3vjmow', 'template_a43pd9s', templateParams, 'g0rN57iiMkcVPLrE-')
+                .then(function() {
+                    alert(`ORDER SUCCESS!\nOrder ID: ${orderID}\n\nThank you! Check your email for e-transfer instructions.`);
+                    location.reload();
+                }, function(error) {
+                    btn.innerText = "Complete Order";
+                    btn.disabled = false;
+                    console.error("EmailJS Failed:", error);
+                    alert("Order Error: " + (error.text || "Check your EmailJS settings."));
+                });
+        }
+    </script>
+</body>
+</html>
